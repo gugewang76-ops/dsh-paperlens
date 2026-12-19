@@ -1,0 +1,92 @@
+{
+  "name": "dsh-paperlens",
+  "version": "0.1.6",
+  "description": "Local manuscript self-checks for repeated data, overlapping images and figure–text consistency in DeepSeek Harness.",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "research-integrity",
+    "image-duplication",
+    "manuscript",
+    "论文自查"
+  ],
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./icon": "./assets/icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "lib",
+    "locale",
+    "assets/icon.svg",
+    "assets/icon.png",
+    "THIRD_PARTY_NOTICES.md",
+    "PRIVACY.md",
+    "METHODS.md",
+    "VALIDATION.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": ">=0.3.0-rc.3 <0.4.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-react",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "check": "node scripts/check.mjs",
+    "benchmark": "node scripts/benchmark.mjs && node scripts/challenge.mjs",
+    "fragment-test": "node scripts/fragment-benchmark.mjs && node scripts/fragment-benchmark.mjs --reserve && node scripts/fragment-benchmark.mjs --blind && node scripts/fragment-benchmark.mjs --fresh && node scripts/fragment-benchmark.mjs --audit && node scripts/fragment-benchmark.mjs --confirm && node scripts/fragment-orders.mjs && node scripts/shape-controls.mjs && node scripts/fragment-diagnose.mjs && node scripts/fragment-report.mjs && node scripts/recovery-report.mjs",
+    "filament-test": "node scripts/filament-test.mjs --orders && node scripts/filament-test.mjs --controls && node scripts/filament-test.mjs && node scripts/filament-test.mjs --confirm && node scripts/filament-test.mjs --confirm --controls && node scripts/filament-test.mjs --final && node scripts/filament-test.mjs --final --controls && node scripts/filament-batch.mjs",
+    "filament-report": "node scripts/filament-report.mjs",
+    "filament-browser": "node scripts/filament-browser.mjs",
+    "image-speed": "node scripts/fragment-speed.mjs",
+    "plot-test": "node scripts/plot-regression.mjs",
+    "study-test": "node scripts/study-benchmark.mjs --set=demo --save=study-demo-016 && node scripts/study-benchmark.mjs --set=stress --save=study-stress-016 && node scripts/study-benchmark.mjs --set=holdout --save=study-holdout-016 && node scripts/study-benchmark.mjs --set=edge --save=study-edge-016 && node scripts/study-benchmark.mjs --set=reserve --save=study-reserve-016 && python3 scripts/study-report.py --check",
+    "host-test": "node scripts/dsh-smoke.mjs",
+    "grain-test": "node scripts/grain-test.mjs",
+    "grain-report": "node scripts/grain-report.mjs",
+    "grain-speed": "node scripts/grain-speed.mjs",
+    "grain-browser": "node scripts/grain-browser.mjs",
+    "grain-regression": "python3 scripts/grain-regression.py"
+  },
+  "devDependencies": {
+    "@techstark/opencv-js": "5.0.0-release.1",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "papaparse": "5.5.3",
+    "pdfjs-dist": "6.5.438",
+    "playwright-core": "1.66.1",
+    "saxes": "6.0.0",
+    "utif2": "4.1.0"
+  },
+  "author": "gugewang76-ops",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gugewang76-ops/dsh-paperlens.git"
+  },
+  "homepage": "https://github.com/gugewang76-ops/dsh-paperlens#readme",
+  "bugs": {
+    "url": "https://github.com/gugewang76-ops/dsh-paperlens/issues"
+  }
+}

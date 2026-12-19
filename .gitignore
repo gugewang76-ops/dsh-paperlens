@@ -1,0 +1,12 @@
+node_modules/
+.local-test/
+build/
+*.tgz
+*.log
+.DS_Store
+.env*
+reports/
+private/
+coverage/
+test-results/
+__pycache__/
