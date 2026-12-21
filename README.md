@@ -82,17 +82,17 @@ Manuscript Review Assistant is a browser-side manuscript review panel for DeepSe
 
 需要支持客户端插件的 DeepSeek Harness Web（`>=0.3.0-rc.3 <0.4.0`）。建议试用时设置独立的 `DSH_HOME`，避免改动日常配置。首次安装需要联网下载程序。分析只读你主动选择或粘贴的材料，计算在浏览器里完成。报告由你选择导出，使用详情见[隐私说明](PRIVACY.md)。
 
-可直接安装 [0.1.6 预构建包](https://github.com/gugewang76-ops/dsh-paperlens/releases/download/v0.1.6/dsh-paperlens-0.1.6.tgz)。首次使用请先初始化 Web 配置。以下示例适用于 POSIX 终端。Windows PowerShell 中请将第一行的 `> /dev/null` 换成 `> $null`。
+首次使用请先初始化 Web 配置。以下示例适用于 POSIX 终端。Windows PowerShell 中请将第一行的 `> /dev/null` 换成 `> $null`。如果已安装旧版 `dsh-paperlens`，请先导出复核记录，执行 `dsh plugin --profile web remove dsh-paperlens`，再安装新版。两者使用同一侧栏入口。
 
 ```sh
 dsh --profile web --dump-config > /dev/null
-dsh plugin --profile web add https://github.com/gugewang76-ops/dsh-paperlens/releases/download/v0.1.6/dsh-paperlens-0.1.6.tgz
+dsh plugin --profile web add "dsh-manuscript-checker@0.1.7"
 dsh web --host 127.0.0.1 --no-open
 ```
 
-在网络受限的环境中，可从[发布页](https://github.com/gugewang76-ops/dsh-paperlens/releases/tag/v0.1.6)手动下载安装包，按 `SHA256SUMS` 核对完整性。如果已在本地准备好 0.1.6 安装包，可将上面的安装命令替换为 `dsh plugin --profile web add ./dsh-paperlens-0.1.6.tgz`。从源码构建安装包的步骤见下节。
+请核对 [npm 包名](https://www.npmjs.com/package/dsh-manuscript-checker/v/0.1.7) 为 `dsh-manuscript-checker`，GitHub 仓库为 `gugewang76-ops/dsh-paperlens`。也可以下载 [GitHub 安装包](https://github.com/gugewang76-ops/dsh-paperlens/releases/download/v0.1.7/dsh-manuscript-checker-0.1.7.tgz)，按[发布页](https://github.com/gugewang76-ops/dsh-paperlens/releases/tag/v0.1.7)的 `SHA256SUMS` 核对文件，并在下载目录将上面的安装命令换成 `dsh plugin --profile web add ./dsh-manuscript-checker-0.1.7.tgz`。两种安装方式选一种即可。
 
-在浏览器打开 DSH 自己生成的登录链接。请勿分享临时链接。初次进入如显示欢迎界面，按提示继续并关闭引导。使用插件自查无需 API 密钥。使用中的 DSH 可重启或刷新。移除前请先导出记录，再在同一配置下执行 `dsh plugin --profile web remove dsh-paperlens`。
+在浏览器打开 DSH 自己生成的登录链接。请勿分享临时链接。初次进入如显示欢迎界面，按提示继续并关闭引导。使用插件自查无需 API 密钥。使用中的 DSH 可重启或刷新。移除前请先导出记录，再在同一配置下执行 `dsh plugin --profile web remove "dsh-manuscript-checker"`。
 
 插件目录内含预构建的 `lib/client.js` 与按需加载的 `lib/client.worker.js`。本版以 DSH Web 和现代 Chromium 浏览器为验证目标，桌面封装环境可能有不同的插件加载和文件下载限制。
 
@@ -101,7 +101,7 @@ dsh web --host 127.0.0.1 --no-open
 使用 Node 24、pnpm 11 和锁文件。在干净的源码目录运行。
 
 ```sh
-pnpm install --frozen-lockfile
+pnpm install --frozen-lockfile --ignore-scripts
 pnpm run build
 pnpm test
 pnpm run check

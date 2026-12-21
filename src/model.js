@@ -1,4 +1,4 @@
-export const VERSION = '0.1.6'
+export const VERSION = '0.1.7'
 export const LIMIT = Object.freeze({
   files: 120, fileBytes: 80 * 1024 ** 2, totalBytes: 300 * 1024 ** 2,
   zipEntries: 3000, unzipped: 140 * 1024 ** 2, xml: 36 * 1024 ** 2,

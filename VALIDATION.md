@@ -1,8 +1,12 @@
-# 论文核查助手 0.1.6 验证记录
+# 论文核查助手 0.1.7 验证记录
 
 测试材料由项目脚本生成，未使用真实论文、受试者资料或实际实验原图。本记录说明已覆盖的情形和已观察到的漏检。开发时参考了这些用例调整规则，因此不能将结果外推为真实论文中的准确率。
 
-## 运行环境和结果
+## 0.1.7 发布验证
+
+本次调整安装包名、DSH 加载标识和发布说明，检测算法沿用 0.1.6。复验包括重新构建、单元测试、安装包内容检查和独立配置下的 DSH Web 实装。下方各专项实验保留原版本号与原始测量值。
+
+## 0.1.6 运行环境和结果
 
 | 环节 | 实际覆盖 |
 | --- | --- |
@@ -252,7 +256,7 @@ export PATH="$PWD/.local-test/dsh4/node_modules/.bin:$PATH"
 export DSH_HOME="$PWD/.local-test/dsh4/sandbox-ui"
 export PAPERLENS_DSH4=1
 dsh --profile web --dump-config > /dev/null
-dsh plugin --profile web add ./build/dsh-paperlens-0.1.6.tgz
+dsh plugin --profile web add ./build/dsh-manuscript-checker-0.1.7.tgz
 node scripts/dsh-smoke.mjs
 ```
 

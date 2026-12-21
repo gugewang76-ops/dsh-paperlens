@@ -12,7 +12,7 @@ if(process.argv.includes('--ui-only')){
 }else payload=await engine()
 const opts={bundle:true,write:false,platform:'browser',target:'chrome132',charset:'utf8',loader:{'.css':'text','.svg':'text'},legalComments:'inline'}
 const client=(await build({...opts,entryPoints:['src/client.js'],format:'cjs',external:['react']})).outputFiles[0].text
-const host='window.__ModuleLoader__.load({id:"dsh-paperlens",factory:(require)=>{const __paperlensLoad=()=>require.async("./client.worker.js");var module={exports:{}};var exports=module.exports;\n'+client+'\nreturn module.exports;}});\n'
+const host='window.__ModuleLoader__.load({id:"dsh-manuscript-checker",factory:(require)=>{const __paperlensLoad=()=>require.async("./client.worker.js");var module={exports:{}};var exports=module.exports;\n'+client+'\nreturn module.exports;}});\n'
 const offline=(await build({...opts,format:'iife',stdin:{contents:'import {createPaperLens} from "./src/app.js";const app=createPaperLens(async()=>JSON.parse(document.querySelector("#payload").textContent));document.querySelector("#app").append(app.holder);',resolveDir:process.cwd()}})).outputFiles[0].text
 const csp="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; worker-src blob:; img-src blob: data:; font-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
 const notices=(await readFile('THIRD_PARTY_NOTICES.md','utf8')).replaceAll('&','&amp;').replaceAll('<','&lt;')

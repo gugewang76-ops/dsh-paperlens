@@ -38,7 +38,7 @@ export async function engine(){
   await mkdir('build',{recursive:true});await mkdir('lib',{recursive:true})
   await writeFile('build/engine-sha256.json',JSON.stringify({inputs:digests,worker:sha256},null,2)+'\n')
   const payload={sha256,gzip}
-  await writeFile('lib/client.worker.js','window.__ModuleLoader__.load({id:"dsh-paperlens",chunk:"client.worker.js",factory:()=>('+JSON.stringify(payload)+')});\n')
+  await writeFile('lib/client.worker.js','window.__ModuleLoader__.load({id:"dsh-manuscript-checker",chunk:"client.worker.js",factory:()=>('+JSON.stringify(payload)+')});\n')
   console.log('worker bytes',Buffer.byteLength(plain),'packed characters',gzip.length)
   return payload
 }

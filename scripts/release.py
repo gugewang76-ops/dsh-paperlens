@@ -11,8 +11,8 @@ import zipfile
 base=Path(__file__).resolve().parents[1]
 out=base/'build'
 pkg=json.loads((base/'package.json').read_text(encoding='utf-8'))
-stem=pkg['name']+'-'+pkg['version']
-assert pkg['name']=='dsh-paperlens' and re.fullmatch(r'\d+\.\d+\.\d+',pkg['version'])
+stem=pkg['name'].lstrip('@').replace('/','-')+'-'+pkg['version']
+assert pkg['name']=='dsh-manuscript-checker' and re.fullmatch(r'\d+\.\d+\.\d+',pkg['version'])
 top=['.gitignore','LICENSE','README.md','METHODS.md','VALIDATION.md','PRIVACY.md','THIRD_PARTY_NOTICES.md',
      'index.js','cordis.patch.yml','package.json','pnpm-lock.yaml','pnpm-workspace.yaml','screenshots.json']
 paths=[base/name for name in top]
