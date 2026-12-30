@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "论文核查助手 · 作者索引",
+    "en": "Manuscript Review Assistant · gugewang76-ops"
+  },
+  "metadata": {
+    "categories": {
+      "tools": {
+        "title": {
+          "zh": "工具",
+          "en": "Tools"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-manuscript-checker",
+      "title": {
+        "zh": "论文核查助手",
+        "en": "Manuscript Review Assistant"
+      },
+      "description": {
+        "en": "Checks reference formats and publication records, compares claims with source passages, and flags repeated data, partial image reuse and figure mismatches.",
+        "zh": "论文核查助手可核对参考文献格式和出版记录，对照原文证据复核引用观点，检查数据重复、图片局部重复及图文不符。"
+      },
+      "author": "gugewang76-ops",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuiuuuaWh+aguOafpeWKqeaJiyI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBsTG9nb0JsdWUiIHgyPSIuNzQiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iIzY1YzlmZiIvPjxzdG9wIG9mZnNldD0iLjQ4IiBzdG9wLWNvbG9yPSIjMzU4NWY2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjA1MGM3Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJwbExvZ29QYWdlIiB4Mj0iLjkiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Q5ZjJmZiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjkyIiByeD0iMjQiIGZpbGw9InVybCgjcGxMb2dvQmx1ZSkiLz4KICA8cGF0aCBkPSJNMzEgMThoMjNsMTQgMTR2MzRhOCA4IDAgMCAxLTggOEgzMWE4IDggMCAwIDEtOC04VjI2YTggOCAwIDAgMSA4LThaIiBmaWxsPSJ1cmwoI3BsTG9nb1BhZ2UpIi8+CiAgPHBhdGggZD0iTTUzIDE4djEwYTUgNSAwIDAgMCA1IDVoMTAiIGZpbGw9IiNhMGQ3ZmYiLz4KICA8cGF0aCBkPSJNMzMgMzJoMTBtLTEwIDloOCIgc3Ryb2tlPSIjNTQ4ZWU5IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxnIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJtNjYgNjYgMTEgMTEiIHN0cm9rZT0iI2U0ZjdmZiIgc3Ryb2tlLXdpZHRoPSI5Ii8+CiAgICA8Y2lyY2xlIGN4PSI1NSIgY3k9IjU1IiByPSIxOCIgc3Ryb2tlPSIjMjQ0ZmJmIiBzdHJva2Utd2lkdGg9IjQuNSIgZmlsbD0iI2Y3ZmNmZiIvPgogICAgPHBhdGggZD0ibTQ3IDU1IDUuNiA1LjVMNjMgNDkuNyIgc3Ryb2tlPSIjMTk3MmUwIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQuOCIvPgogIDwvZz4KPC9zdmc+Cg==",
+      "homepage": "https://github.com/gugewang76-ops/dsh-paperlens#readme",
+      "repository": {
+        "url": "https://github.com/gugewang76-ops/dsh-paperlens"
+      },
+      "metadata": {
+        "category": "tools",
+        "keywords": [
+          "论文核查助手",
+          "dsh-paperlens",
+          "参考文献",
+          "引文核查",
+          "图片查重",
+          "图文对照",
+          "数据查重",
+          "citation checking",
+          "image duplication",
+          "research integrity"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.11",
+          "publishTimestamp": 1798609577,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.4 <0.4.0 || >=0.4.0-rc.1 <0.5.0"
+          }
+        },
+        {
+          "version": "0.1.7",
+          "publishTimestamp": 1797820434,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.3 <0.4.0"
+          }
+        }
+      ]
+    }
+  ]
+}
