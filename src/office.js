@@ -5,11 +5,12 @@ import {LIMIT,add,warn,clip,sane,loc} from './model.js'
 // Only inflate parts that the scanner understands. Ignore all external links,
 // macros, embedded executables, absolute paths and parent paths.
 const officePart=/^(?:xl\/(?:workbook\.xml|_rels\/workbook\.xml\.rels|worksheets\/[^/]+\.xml|sharedStrings\.xml|styles\.xml)|word\/(?:document\.xml|_rels\/document\.xml\.rels)|(?:word|xl)\/media\/[^/]+\.(?:png|jpg|jpeg|webp|bmp|tiff?|gif))$/i
-export function readArchive(bytes) {
+export function readArchive(bytes,textOnly=false) {
   const files=new Map()
   let items=0,total=0,expected=0
   const unzip=new Unzip(entry=>{
     sane(++items<=LIMIT.zipEntries,'压缩包中的文件数量超过上限。')
+    if(textOnly&&entry.name!=='word/document.xml')return
     if(!officePart.test(entry.name)||entry.name.includes('..')||entry.name.includes('\\'))return
     const cap=/\.xml(?:\.rels)?$/i.test(entry.name)?LIMIT.xml:LIMIT.fileBytes
     sane(!files.has(entry.name),'重复的 Office 文件条目。')
@@ -36,7 +37,7 @@ export function readArchive(bytes) {
   for(let offset=0;offset<bytes.length;offset+=16384)unzip.push(bytes.subarray(offset,offset+16384),offset+16384>=bytes.length)
   return files
 }
-function parseXml(bytes,handlers) {
+export function parseXml(bytes,handlers) {
   sane(bytes,'缺少必要的 Office XML 部件。')
   const encoding=bytes[0]===255?'utf-16le':bytes[0]===254?'utf-16be':'utf-8'
   const src=new TextDecoder(encoding,{fatal:true}).decode(bytes)

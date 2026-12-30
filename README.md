@@ -1,16 +1,42 @@
 # 论文核查助手
 
-DeepSeek Harness 的中文投稿前自查面板。把同一篇稿件的原始表、图片和正文放在一起，按位置核实疑似重复、图号错配和结论方向。无需向聊天模型发送文件。
+DeepSeek Harness 的中文投稿前自查插件。核对参考文献的著录格式、出版记录与引文依据，筛查重复数据、整图及局部图像重用、图号与结论方向问题。默认在浏览器内分析。联网查库、请求开放原文和使用 DSH 模型前会分别请你确认。
 
-Manuscript Review Assistant is a browser-side manuscript review panel for DeepSeek Harness. It flags repeated measurements, candidate image overlaps, and discrepancies between claims, figure references and group means. Authors review the evidence before drawing conclusions.
+Manuscript Review Assistant checks bibliographic metadata, citation evidence, repeated measurements, partial image reuse and figure references in DeepSeek Harness. Review the source passages before accepting a finding.
 
-![局部重合的合成样例与复核记录](assets/screenshots/02-image.png)
+[安装与升级](#安装与升级) · [npm](https://www.npmjs.com/package/dsh-manuscript-checker) · [下载 0.1.11 安装包](https://github.com/gugewang76-ops/dsh-paperlens/releases/download/v0.1.11/dsh-manuscript-checker-0.1.11.tgz) · [隐私说明](PRIVACY.md)
 
-## 安装与授权
+![局部重合的合成样例与复核记录](https://raw.githubusercontent.com/gugewang76-ops/dsh-paperlens/main/assets/screenshots/02-image.png)
 
-适用于 DeepSeek Harness Web，已在 0.3.0-rc.4 上验证。仓库包含浏览器客户端和分析模块。安装后无需另行编译，也无需为插件配置模型密钥。有关安装命令、移除方式和适用版本，请看[安装到 DSH Web](#安装到-dsh-web)。
+## 0.1.11 的引文核查
+
+遇到两个百分比，请先核对它们分别修饰什么。例如“降温 20% 后，设备失效率降低”没有说明失效率的降幅。程序在一部分中英文句式中能把条件变化和结局指标分开。若提示“百分比含义不同”，请分别核实数字对应的对象、参照、时间和单位。显示的复核线索仅用于定位。
+
+“观点与证据”新增跨句依据。先读“局部矛盾”或“优先复核”的核对项，再点“定位原句”，并读定义、组别和结果。报告会标明限制及术语依据。文内有多种定义、名称疑似写错、条件不一致时，请先核实名称或修改观点，再重新核查。术语映射只在作者确认后填写，同一次核查会共享这项映射。
+
+- **局部矛盾**仅针对原文能够明确核实的子结论。需单独确认正常表达、剂量、具体评分、病型和机制等额外限定。
+- **方向或范围线索**供人工核实。某些证据只说明研究结局、条件或人群不同。未提示的引文仍可能存在问题。
+- **可选的 DSH 模型复核**仍需逐次预览确认。在最多四段的原有限制内优先纳入结果句和已定位的前提，保留手动摘录。统计报告里的额外离线模型只用于对照，没有随包分发。
+- 本版在参与开发的 SciFact 样本中检出更多冲突。两套外部测试的提示总数与 0.1.9 相同。其中一个把条件变化与结局变化混在一起的数值冲突已降为复核。详见 [验证记录](VALIDATION.md)。
+
+按句序处理摘要，减少换行对排名和判断的影响。新增对施加作用的对象、否定范围、组别顺序、随访时点与相邻句指代的检查。出现两条关联证据时，请逐条回看原文并核对适用条件。复核线索不会自动算作矛盾。详见[验证记录与外部复验结果](VALIDATION.md)。
+
+## 使用许可
 
 用户可免费下载、安装和使用。原创部分保留著作权，详见[使用许可](LICENSE)和[第三方声明](THIRD_PARTY_NOTICES.md)。请勿把真实稿件、实验图片或含隐私的导出报告提交到公开问题区。
+
+## 参考文献与观点证据
+
+1. 进入「参考文献」，点「试用引文演示」。合成材料里有同一篇文章的正确引用、反向描述和数字错误，可先查看标为「与原文矛盾」的条目。点「回到原文」核对上下文，必要时手动摘录并添加意见。点「优先复核线索」可检查否定、方向和关系差异。
+2. 在 DSH 中还可选「公开论文示例」，先点「批量查库」核对将发送的字段，再确认「读取开放全文」。用四句中文分别检验关联、因果、方向和数字。原文由 [PLOS ONE](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0000308) 发表，插件不附带论文全文。在线服务状态和开放许可可能变化。
+3. 自己核查时可导入一份 DOCX、文字版 PDF、TXT 或 Markdown 主稿，或粘贴文字。将文后书目放在「参考文献」或 References 标题下，也可单独粘贴。只有书目时，可检查格式和出版记录。只有正文且无法对应到书目时，需要先补充条目。
+4. 选择目标期刊和投稿阶段。可上传指南、导入 CSL 的部分显式规则并手动确认。内置 PLOS ONE、PLOS Biology、Nature 主刊、Frontiers 两种体例和 ICMJE 顺序编码。规则覆盖常见期刊论文的可读字段，细分栏目、字体与特殊文献类型请按期刊最新指南核准。
+5. 被引用论文要单独导入。支持从本人有权访问的文档中提取文字，允许标记全文、仅摘要或指定片段。文稿和原文是不同语言时，可填写术语表，每行一组，如 `步态指数=gait index`。切勿把摘要或零散段落指定成全文。
+6. 在「书目与出版状态」内核实标题、作者、期刊、年份、卷期页、DOI、出版类别与撤稿或更正信号。可纠正识别结果、选择版本和绑定正确文件。数据库可能遗漏记录，未查到不能判为虚假。原稿始终保留不变。
+7. 逐个检查「观点与证据」。同一句引用多篇文献时，分别看每篇能支持哪一部分。先确认主体、方向、时间、剂量、显著性，再展开其他候选句阅读例外。「部分支持」会列出能对应的要点和仍需核实的限制。分清观察值、区间和误差项，注意每个百分比究竟对应哪个指标。图像内的数字、复杂表格和补充文件需要手工核实。若定位错误，可调整观点和条目后复算。
+8. 模型复核是可选的。若首选证据未命中，可选「用手动摘录复核」，首条候选会改为该条摘录。确认前会显示 DSH 的模型和将发送的原句、候选句及相邻文字。模型意见单列，不能代替原文或人工判断。切换材料、刷新或关闭前，请导出 HTML、CSV、JSON 或参考文献文本。导出文件可能含稿件和原文摘录。
+
+「直接支持」只代表所读文字与当前观点在可核对条件上相符。「部分支持」表示仍有限制或表述过强。「与原文矛盾」需优先核对。「未找到支持证据」限于本次检索范围。「证据不足」可能是未取得原文、身份不明或文字不全。**没有红色警告也可能存在矛盾。** 请对照证据原文，尤其是摘要、跨句推理和多组数值。见[验证记录及局限](VALIDATION.md)。
 
 ## 第一次使用
 
@@ -74,27 +100,45 @@ Manuscript Review Assistant is a browser-side manuscript review panel for DeepSe
 
 ### 怎样理解提示
 
-共享对照、排版副本、标准梯度、单位换算和合法插图放大都可能重复。请逐项回到原件确认。图像相关系数不能当作重复百分比。未提示不代表通过专业审查。本版不联网检索公开论文，不做 OCR，也不能自动判断任意图表或统计模型的结论。
+共享对照、排版副本、标准梯度、单位换算和合法插图放大都可能重复。请逐项回到原件确认。图像相关系数不能当作重复百分比。未提示不代表通过专业审查。数据与图片核查限于所选材料。本版不做 OCR，不能自动判断任意图表或统计模型的结论。
 
 详见 [方法和限制](METHODS.md)、[隐私说明](PRIVACY.md)、[验证记录](VALIDATION.md) 和 [第三方声明](THIRD_PARTY_NOTICES.md)。原始文件不会由插件自动改写，导出的报告仍可能包含敏感材料。
 
-## 安装到 DSH Web
+## 安装与升级
 
-需要支持客户端插件的 DeepSeek Harness Web（`>=0.3.0-rc.3 <0.4.0`）。建议试用时设置独立的 `DSH_HOME`，避免改动日常配置。首次安装需要联网下载程序。分析只读你主动选择或粘贴的材料，计算在浏览器里完成。报告由你选择导出，使用详情见[隐私说明](PRIVACY.md)。
+请先导出需要保留的报告。更新后重启 DSH 或按提示重新加载页面。正式包带有预构建界面、工作线程与文献服务，基本核查无需模型密钥。
 
-首次使用请先初始化 Web 配置。以下示例适用于 POSIX 终端。Windows PowerShell 中请将第一行的 `> /dev/null` 换成 `> $null`。如果已安装旧版 `dsh-paperlens`，请先导出复核记录，执行 `dsh plugin --profile web remove dsh-paperlens`，再安装新版。两者使用同一侧栏入口。
+### 在插件中心安装
 
-```sh
-dsh --profile web --dump-config > /dev/null
-dsh plugin --profile web add "dsh-manuscript-checker@0.1.7"
-dsh web --host 127.0.0.1 --no-open
+在插件市场搜索“论文核查助手”、`dsh-manuscript-checker` 或 `dsh-paperlens`。确认作者为 `gugewang76-ops`，安装包名为 `dsh-manuscript-checker`，版本为 0.1.11。已安装的用户可在“已安装”中检查更新。若仍显示旧版，可刷新索引或切换到下方的作者索引。
+
+使用 DSH 自带的“插件 → 发现”时，先在“实验性插件”启用“自定义插件索引”。在“发现 → 添加索引源”或“管理索引源”中添加 [社区目录](https://awesome-dsh-plugin.com/index.json) 或以下作者索引。作者索引只列本插件和可用历史版本。
+
+```text
+https://raw.githubusercontent.com/gugewang76-ops/dsh-paperlens/main/dsh-index.json
 ```
 
-请核对 [npm 包名](https://www.npmjs.com/package/dsh-manuscript-checker/v/0.1.7) 为 `dsh-manuscript-checker`，GitHub 仓库为 `gugewang76-ops/dsh-paperlens`。也可以下载 [GitHub 安装包](https://github.com/gugewang76-ops/dsh-paperlens/releases/download/v0.1.7/dsh-manuscript-checker-0.1.7.tgz)，按[发布页](https://github.com/gugewang76-ops/dsh-paperlens/releases/tag/v0.1.7)的 `SHA256SUMS` 核对文件，并在下载目录将上面的安装命令换成 `dsh plugin --profile web add ./dsh-manuscript-checker-0.1.7.tgz`。两种安装方式选一种即可。
+### 使用 DSH 官方命令
 
-在浏览器打开 DSH 自己生成的登录链接。请勿分享临时链接。初次进入如显示欢迎界面，按提示继续并关闭引导。使用插件自查无需 API 密钥。使用中的 DSH 可重启或刷新。移除前请先导出记录，再在同一配置下执行 `dsh plugin --profile web remove "dsh-manuscript-checker"`。
+在已初始化的 DSH Web 配置中安装或从 0.1.7 升级。若仍在使用 DSH 0.3.0-rc.3，请先升级 DSH。
 
-插件目录内含预构建的 `lib/client.js` 与按需加载的 `lib/client.worker.js`。本版以 DSH Web 和现代 Chromium 浏览器为验证目标，桌面封装环境可能有不同的插件加载和文件下载限制。
+```sh
+dsh plugin --profile web add dsh-manuscript-checker@0.1.11
+```
+
+桌面版的 `desktop` 配置由应用管理。请在桌面应用的“插件”页中安装或更新。命令行的 `web` 配置只会改变 Web 版。
+
+若使用的是 0.1.6 及更早的旧包 `dsh-paperlens`，先在同一配置中移除旧包。Web 用户可执行 `dsh plugin --profile web remove dsh-paperlens`。从 0.1.7 起继续使用原包名 `dsh-manuscript-checker`，不要同时启用两个副本。
+
+### 安装已下载的文件
+
+也可从 [GitHub Release](https://github.com/gugewang76-ops/dsh-paperlens/releases/tag/v0.1.11) 下载同一安装包和 SHA256SUMS，核对后在文件所在目录执行。
+
+```sh
+dsh plugin --profile web add --offline --ignore-scripts ./dsh-manuscript-checker-0.1.11.tgz
+```
+
+保留本地安装包，便于修复依赖。在插件中确认启用。重新打开后在侧栏进入“论文核查助手”，用“试用演示样例”和“参考文献 → 试用引文演示”检查安装效果。支持 DSH 0.3.0-rc.4 起的兼容 0.3 系列及 0.4.0-rc.1 起的兼容 0.4 系列。旧版和使用许可继续保留在 [历史发布](https://github.com/gugewang76-ops/dsh-paperlens/releases)。
 
 ## 从源码验证
 
@@ -104,10 +148,12 @@ dsh web --host 127.0.0.1 --no-open
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm run build
 pnpm test
+pnpm run cite-test
 pnpm run check
 pnpm pack --pack-destination build
 ```
 
+- `pnpm run cite-test` 执行受控的双语引文测试，`pnpm run cite-browser` 需要服务器提供兼容的 Chromium。公开语料和开放论文须单独取得，均不放入安装包。
 - `build/论文核查助手.html` 是包含同一工作线程和界面的单文件版。在可信的新版 Chrome 或 Edge 中打开即可离线自查。`lib/` 是 DSH 加载的构建文件。
 - `pnpm run fragment-test` 复测七处小片段、六组变换和点阵对照，生成 `build/三处漏检复测.html` 和 `build/四处漏检复测.html`。打开后可切换样例和过滤记录，查看预设范围、实际标框、对齐叠加和差异，并按需保存合成 PNG。
 - `pnpm run filament-test` 检验受噪声干扰的细线图、相同线形的独立对照与混合上传。`pnpm run filament-browser` 在离线 Chrome 中重新读取 8 个 PNG 文件并核对导出数值。完整新旧版复验页需要配对记录，详见 [验证记录](VALIDATION.md)。

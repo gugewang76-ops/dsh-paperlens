@@ -1,7 +1,7 @@
 {
   "name": "dsh-manuscript-checker",
-  "version": "0.1.7",
-  "description": "Local manuscript self-checks for repeated data, overlapping images and figure–text consistency in DeepSeek Harness.",
+  "version": "0.1.11",
+  "description": "论文核查助手 · DeepSeek Harness plugin for citation evidence, reference formatting, duplicate data, partial image reuse and figure checks.",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
   "keywords": [
@@ -10,7 +10,14 @@
     "research-integrity",
     "image-duplication",
     "manuscript",
-    "论文自查"
+    "论文自查",
+    "论文核查助手",
+    "参考文献",
+    "引文核查",
+    "图片查重",
+    "citation-checking",
+    "reference-checking",
+    "dsh-paperlens"
   ],
   "main": "./index.js",
   "exports": {
@@ -35,7 +42,7 @@
     "LICENSE"
   ],
   "engines": {
-    "dsh": ">=0.3.0-rc.3 <0.4.0"
+    "dsh": ">=0.3.0-rc.4 <0.4.0 || >=0.4.0-rc.1 <0.5.0"
   },
   "dsh": {
     "bundle": {
@@ -46,7 +53,8 @@
       "inject": [
         "@deepseek-ai/dsh-client-ui-react",
         "@deepseek-ai/dsh-client-ui-layout",
-        "@deepseek-ai/dsh-client-ui-sidebar"
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-connection"
       ]
     }
   },
@@ -68,7 +76,9 @@
     "grain-report": "node scripts/grain-report.mjs",
     "grain-speed": "node scripts/grain-speed.mjs",
     "grain-browser": "node scripts/grain-browser.mjs",
-    "grain-regression": "python3 scripts/grain-regression.py"
+    "grain-regression": "python3 scripts/grain-regression.py",
+    "cite-test": "node scripts/cite-controlled.mjs",
+    "cite-browser": "node scripts/cite-browser.mjs && node scripts/cite-files.mjs"
   },
   "devDependencies": {
     "@techstark/opencv-js": "5.0.0-release.1",
@@ -88,5 +98,9 @@
   "homepage": "https://github.com/gugewang76-ops/dsh-paperlens#readme",
   "bugs": {
     "url": "https://github.com/gugewang76-ops/dsh-paperlens/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

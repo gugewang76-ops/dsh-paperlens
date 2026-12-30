@@ -5,6 +5,7 @@ import {engine} from './engine.mjs'
 
 await mkdir('build',{recursive:true})
 await mkdir('lib',{recursive:true})
+await build({entryPoints:['src/cite-host.js'],bundle:true,format:'esm',charset:'utf8',platform:'node',target:'node22',outfile:'index.js',legalComments:'inline'})
 let payload
 if(process.argv.includes('--ui-only')){
   const chunk=await readFile('lib/client.worker.js','utf8')

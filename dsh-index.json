@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "论文核查助手 · 作者索引",
+    "en": "Manuscript Review Assistant · gugewang76-ops"
+  },
+  "metadata": {
+    "categories": {
+      "tools": {
+        "title": {
+          "zh": "工具",
+          "en": "Tools"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-manuscript-checker",
+      "title": {
+        "zh": "论文核查助手",
+        "en": "Manuscript Review Assistant"
+      },
+      "description": {
+        "en": "Checks reference formats and publication records, compares claims with source passages, and flags repeated data, partial image reuse and figure mismatches.",
+        "zh": "论文核查助手可核对参考文献格式和出版记录，对照原文证据复核引用观点，检查数据重复、图片局部重复及图文不符。"
+      },
+      "author": "gugewang76-ops",
+      "icon": "assets/icon.png",
+      "homepage": "https://github.com/gugewang76-ops/dsh-paperlens#readme",
+      "repository": {
+        "url": "https://github.com/gugewang76-ops/dsh-paperlens"
+      },
+      "metadata": {
+        "category": "tools",
+        "keywords": [
+          "论文核查助手",
+          "dsh-paperlens",
+          "参考文献",
+          "引文核查",
+          "图片查重",
+          "图文对照",
+          "数据查重",
+          "citation checking",
+          "image duplication",
+          "research integrity"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.11",
+          "publishTimestamp": 1798609577,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.4 <0.4.0 || >=0.4.0-rc.1 <0.5.0"
+          }
+        },
+        {
+          "version": "0.1.7",
+          "publishTimestamp": 1797820434,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.3 <0.4.0"
+          }
+        }
+      ]
+    }
+  ]
+}

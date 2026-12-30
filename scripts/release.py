@@ -85,6 +85,7 @@ if market.is_dir():
 names=[stem+'.tgz',stem+'-source.zip','论文核查助手.html','PaperLens.html','engine-sha256.json']
 if market.is_dir(): names.append(stem+'-market.zip')
 for name in ['论文核查助手-演示报告.html','benchmark.json','challenge.json','annotation-tests.json','annotation-baseline.json','unit-tests.txt','使用与发布指南.md']:
+    if name=='论文核查助手-演示报告.html' and pkg.get('private'):continue
     if (out/name).is_file(): names.append(name)
 # Keep demonstration inputs and measured controls separate from the package.
 images=out/'study-images'

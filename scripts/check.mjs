@@ -52,8 +52,18 @@ for(const f of ['index.js','lib/client.js','README.md','METHODS.md','PRIVACY.md'
   const s=await content(f)
   assert.ok(!/(?:[A-Z]:\\Users\\|\/home\/[^/\s]+\/apps\/|-----BEGIN [^-\r\n]+PRIVATE KEY-----|github_pat_[0-9A-Za-z]{24,})/i.test(s),'private content in '+f)
 }
+const host=await content('index.js')
+for(const origin of ['www.ebi.ac.uk','api.crossref.org','eutils.ncbi.nlm.nih.gov'])assert.ok(host.includes(origin))
+assert.ok(host.includes('/paperlens-ref')&&host.includes('paperlens-evidence'))
+assert.ok(!host.includes('paperlens-qa')&&!host.includes('offline-fixture'))
 for(const f of await readdir('src')) {
   const s=await content('src/'+f)
-  assert.ok(!/\b(?:localStorage|sessionStorage|indexedDB|XMLHttpRequest|WebSocket)\b|\bnavigator\.sendBeacon\s*\(|\bfetch\s*\(/.test(s),'review network or storage in '+f)
+  const calls=s.match(/\b(?:localStorage|sessionStorage|indexedDB|XMLHttpRequest|WebSocket|EventSource|sendBeacon|fetch)\b/g)||[]
+  if(f==='cite-external.js'){
+    assert.deepEqual(calls,['fetch'])
+    for(const gate of ['request=globalThis.fetch',"url.protocol==='https:'",'domains.has(url.hostname)',"redirect:'error'","credentials:'omit'","referrerPolicy:'no-referrer'","method:'GET'"])assert.ok(s.includes(gate),gate)
+  }else assert.deepEqual(calls,[],'review network or storage in '+f)
 }
+for(const k of ['src/cite-app.js','src/cite-host.js','src/cite-assist.js'])assert.ok((await content(k)).length>1000)
+assert.ok((await content('src/cite-external.js')).includes(p.name+'/'+p.version))
 console.log('OK',p.name,p.version,shots.length+' screenshots, lazy engine verified, source usage and package checks complete.')

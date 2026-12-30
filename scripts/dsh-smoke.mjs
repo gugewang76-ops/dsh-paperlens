@@ -1,3 +1,4 @@
+import {citationBrowser} from './cite-browser.mjs'
 import {verifyStudies} from './study-browser.mjs'
 import {verifyAnnotationUI} from './annotation-browser.mjs'
 import {VERSION} from '../src/model.js'
@@ -10,8 +11,8 @@ import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
 import {setTimeout as wait} from 'node:timers/promises'
 
-const base=resolve(process.env.PAPERLENS_DSH4==='1'?'.local-test/dsh4':'.local-test/dsh')
-const env={...process.env,DSH_HOME:base+'/sandbox-ui',PATH:resolve('.local-test/dsh/node_modules/node-linux-x64/bin')+':'+base+'/node_modules/.bin:'+process.env.PATH}
+const base=process.env.PAPERLENS_PROFILE==='dsh41'?resolve('.local-test/dsh41'):resolve(process.env.PAPERLENS_DSH4==='1'?'.local-test/dsh4':'.local-test/dsh')
+const env={...process.env,DSH_HOME:base+(process.env.PAPERLENS_LOCAL_MODEL==='1'?'/sandbox-model':'/sandbox-ui'),PATH:resolve('.local-test/dsh/node_modules/node-linux-x64/bin')+':'+base+'/node_modules/.bin:'+process.env.PATH}
 const dsh=base+'/node_modules/.bin/dsh'
 await mkdir('.local-test/browser',{recursive:true})
 const launcher=process.env.PAPERLENS_STAGED==='1'?'.local-test/launch-'+VERSION.replaceAll('.','')+'.sh':'.local-test/launch.sh'
@@ -35,7 +36,7 @@ try{
   })
   page.on('pageerror',err=>errors.push(err.message.slice(0,230)))
   page.on('console',m=>{if(/paperlens|Error/i.test(m.text()))console.log(m.type(),m.text().replace(/\?\S+/g,'?redacted').slice(0,180))})
-  page.on('response',r=>{if(r.url().includes('paperlens'))console.log('plugin response',r.status(),r.url().includes('client.worker.js')?'chunk':'entry')})
+  page.on('response',r=>{if(r.url().includes('paperlens')||r.url().includes('manuscript-checker'))console.log('plugin response',r.status(),r.url().includes('client.worker.js')?'chunk':'entry')})
   await page.goto(startup,{waitUntil:'domcontentloaded'})
   const entry=page.getByText('论文核查助手',{exact:true}).first()
   await entry.waitFor({timeout:25000})
@@ -61,19 +62,25 @@ try{
   await page.locator('[data-act=demo]').waitFor({timeout:7000})
   await closeWelcome(1500)
   await page.screenshot({path:'.local-test/browser/dsh-home.png'})
+  if(process.env.PAPERLENS_CITES==='1'){
+    await citationBrowser(page,{host:true,network:process.env.PAPERLENS_PUBLIC_EXAMPLE==='1'})
+    await page.locator('[data-ci=leave]').click()
+  }
+  if(process.env.PAPERLENS_CITE_ONLY!=='1'){
   await page.locator('[data-act=demo]').click()
-  await page.locator('.pl-result,.pl-toast:not([hidden])').first().waitFor({timeout:60000})
+  await page.locator('.pl-result').first().waitFor({timeout:90000})
   console.log('report', (await page.locator('.pl').innerText()).slice(0,580))
   await page.waitForTimeout(250)
   await page.screenshot({path:'.local-test/browser/dsh.png'})
   assert.equal(await page.locator('.pl-pair svg').count(),2)
   const download=async(kind,path)=>{
     await page.locator('[data-act=export]').click()
+    await page.locator('[data-layer] dialog[open]').waitFor({timeout:6000})
     const [dl]=await Promise.all([page.waitForEvent('download'),page.locator('button[data-key='+kind+']').click()])
     await dl.saveAs(path)
     return readFile(path,'utf8')
   }
-  const html=await download('html','build/论文核查助手-演示报告.html')
+  const html=await download('html','.local-test/browser/论文核查助手-演示报告.html')
   assert.match(html,/data:image\/jpeg;base64,/)
   assert.match(html,/两幅图片局部重合/)
   assert.ok(!html.includes('<script'))
@@ -97,6 +104,7 @@ try{
   await verifyStudies(page,'dsh')
   console.log('DSH HTML and JSON export verified',copy.findings.length,copy.stats)
   console.log('DSH checked real sidebar, worker, example, panel round-trip. Browser errors:',errors,'Blocked external domains:',[...new Set(external)])
+  }
   assert.deepEqual(errors,[])
 }catch(e){
   if(page){console.log('Host text:',(await page.locator('body').innerText()).slice(0,850));await page.screenshot({path:'.local-test/browser/dsh-error.png'})}

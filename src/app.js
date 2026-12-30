@@ -7,6 +7,8 @@ import {analyze} from './runner.js'
 import {header,landing,progressView,reportView,modal,filteredIssues,markedResult,selectedImage} from './views.js'
 import {saveFile,exportHtml,exportCsv,exportJson} from './evidence.js'
 import css from './ui.css'
+import citeCss from './cite-ui.css'
+import {createCitationPanel} from './cite-app.js'
 
 const valid=/\.(?:xlsx|csv|tsv|txt|md|docx|pdf|jpe?g|tiff?|png|gif|webp|bmp)$/i
 const imageLoad=async url=>{const img=new Image();img.src=url;await img.decode();return img}
@@ -43,11 +45,11 @@ const startState=()=>({
   options:{alpha:.05,self:true,mirrors:true,fine:true,filterAnnotations:true,includeMeta:false,outliers:true,longitudinal:false}
 })
 
-export function createPaperLens(load){
+export function createPaperLens(load,rpc=null){
   const holder=document.createElement('div')
   holder.style.cssText='height:100%;width:100%;min-height:0;min-width:0;overflow:hidden;display:block;'
   const root=holder.attachShadow({mode:'open'})
-  root.innerHTML='<style>'+css+'</style><div class="pl" lang="zh-CN"><div data-body></div><div data-layer></div><div role="status" aria-live="polite" class="pl-toast" hidden></div></div>'
+  root.innerHTML='<style>'+css+citeCss+'</style><div class="pl" lang="zh-CN"><div data-body></div><div data-citations hidden></div><div data-layer></div><div role="status" aria-live="polite" class="pl-toast" hidden></div></div>'
   const $=selector=>root.querySelector(selector),wrap=$('.pl'),body=$('[data-body]'),layer=$('[data-layer]')
   let s=startState(),stopper=null,disposed=false,timer,previousFocus,ordinal=1
   const selected=()=>s.report?.findings.find(x=>x.id===s.active)
@@ -58,6 +60,16 @@ export function createPaperLens(load){
     el.textContent=text;el.hidden=false
     clearTimeout(timer)
     timer=setTimeout(()=>{el.hidden=true},4800)
+  }
+  const citeEl=$('[data-citations]')
+  let beforeCite=0,citePanel
+  function showCitations(){
+    beforeCite=wrap.scrollTop
+    if(!citePanel)citePanel=createCitationPanel(citeEl,{load,rpc,toast,leave:()=>{
+      citeEl.hidden=true;body.hidden=false;wrap.scrollTop=beforeCite
+    }})
+    body.hidden=true;citeEl.hidden=false
+    citePanel.open(s.files.map(x=>x.file))
   }
   function draw(keep=true) {
     if(disposed)return
@@ -70,16 +82,16 @@ export function createPaperLens(load){
     align(root,s).catch(()=>toast('叠加图加载失败，请切回并排查看。'))
   }
   function dismiss(){
-    $('dialog')?.close()
+    layer.querySelector('dialog')?.close()
     layer.replaceChildren();s.modal=''
     if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true})
   }
   function dialog(name){
     if(!s.modal)previousFocus=root.activeElement
-    else $('dialog')?.close()
+    else layer.querySelector('dialog')?.close()
     s.modal=name
     layer.innerHTML=modal(s)
-    const el=$('dialog')
+    const el=layer.querySelector('dialog')
     el.addEventListener('cancel',event=>{event.preventDefault();dismiss();draw()})
     el.showModal()
     if(name==='studies')paintSwatches(el)
@@ -198,6 +210,7 @@ export function createPaperLens(load){
     const {act,key,index,page}=el.dataset
     if(s.working&&!['stop','help','dismiss','template'].includes(act))return
     switch(act){
+      case 'citations':return showCitations()
       case 'help':case 'back':case 'clear':case 'export':case 'expand':case 'paste':return dialog(act)
       case 'dismiss':dismiss();return draw()
       case 'confirm':{const keep=s.modal==='back';dismiss();return reset(keep)}
@@ -326,7 +339,7 @@ export function createPaperLens(load){
     if(!e.dataTransfer?.types.includes('Files'))return
     e.preventDefault();e.stopPropagation()
     const drop=$('[data-drop]')
-    if(!drop||s.modal)return
+    if(body.hidden||!drop||s.modal)return
     drop.classList.toggle('hover',event==='dragenter'||event==='dragover')
     if(event==='drop')choose(Array.from(e.dataTransfer.files))
   })
@@ -337,7 +350,7 @@ export function createPaperLens(load){
     holder,
     dispose(){
       disposed=true;stopper?.abort();clearTimeout(timer)
-      revoke();s=startState();root.replaceChildren();holder.remove()
+      citePanel?.dispose();revoke();s=startState();root.replaceChildren();holder.remove()
     }
   }
 }

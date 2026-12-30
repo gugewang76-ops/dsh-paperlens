@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Manuscript Review Assistant",
-    "description": "Locally review repeated measurements, overlapping figures, references and effect directions. Includes evidence locations and exportable review notes. Chinese interface."
+    "description": "Review claims against original sources, journal style and publication records alongside data and figure checks. Optional online actions require confirmation. Chinese interface."
   }
 }

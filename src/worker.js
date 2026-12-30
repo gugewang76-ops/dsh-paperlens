@@ -1,3 +1,5 @@
+import {readCiteInputs} from './cite-doc.js'
+import {analyzeCitations} from './cite-review.js'
 import {newReport,LIMIT,warn,add,sha,errorText,sane} from './model.js'
 import {plainFile} from './plain.js'
 import {readArchive,workbook,wordDocument} from './office.js'
@@ -89,6 +91,12 @@ async function review(files,options) {
 }
 self.onmessage=async({data})=>{
   if(data?.type!=='review')return
-  try{self.postMessage({type:'done',report:await review(data.files,data.options)})}
+  try{
+    const mode=data.options?.task
+    const report=mode==='cite-read'?await readCiteInputs(data.files,notify):
+      mode==='cite-analyze'?analyzeCitations(data.options.input,notify):
+      await review(data.files,data.options)
+    self.postMessage({type:'done',report})
+  }
   catch(e){self.postMessage({type:'error',message:errorText(e)})}
 }

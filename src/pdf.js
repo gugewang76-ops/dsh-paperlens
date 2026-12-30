@@ -8,7 +8,7 @@ async function openLibrary(){
   try{importScripts(url);return globalThis.paperlensPdf}
   finally{URL.revokeObjectURL(url)}
 }
-function pdfLines(items,where) {
+function pdfLines(items,where,textOnly=false) {
   let line='',y=NaN,xEnd=NaN,height=0
   const out=[]
   const flush=()=>{
@@ -25,6 +25,7 @@ function pdfLines(items,where) {
     if(item.hasEOL)flush()
   }
   flush()
+  if(textOnly)return joinReferenceLines(out)
   // Reconnect simple wrapped sentences, keeping the first line as the locator.
   const lines=[]
   for(const current of out){
@@ -36,6 +37,20 @@ function pdfLines(items,where) {
   }
   return lines
 }
+const boundary=/^(?:abstract|summary|references?|bibliography|introduction|materials? and methods?|methods?|results?|discussion|conclusions?|supplementary (?:material|information)|参考文献|方法|结论|引言|结果|讨论|摘要|致谢|前言|背景|文献|[0-9]{1,3}\.?\s+(?:results?|methods?|references?|discussion))\s*[:：]?$|^(?:\[?\d{1,3}\]?[.、]\s+|\[\d{1,3}\]\s+|doi[:：]|PMID[:：]|\b(?:Figure|Table|Fig\.?)\s*\d+)/i
+export function joinReferenceLines(out){
+  const lines=[]
+  for(const current of out){
+    const prev=lines.at(-1)
+    if(prev&&prev.text.length>=18&&prev.text.length<1300&&!/[。；！？!?.:：]$/.test(prev.text)&&
+       !boundary.test(current.text)&&!boundary.test(prev.text.replace(/^\[?\d+\]?[. ]+ /,''))&&
+       !/(?:doi[:：]\s*|10\.\d{4,9}\/|pmid[:：])\S*$/i.test(prev.text)){
+      const sep=/[\p{Script=Han}]$/u.test(prev.text)&&/^[\p{Script=Han}]/u.test(current.text)||prev.text.endsWith('-')?'':' '
+      prev.text+=sep+current.text
+    }else lines.push({...current})
+  }
+  return lines
+}
 function objFrom(page,key) {
   const store=key.startsWith('g_')?page.commonObjs:page.objs
   if(store.has(key))return Promise.resolve(store.get(key))
@@ -44,7 +59,7 @@ function objFrom(page,key) {
     store.get(key,obj=>{clearTimeout(timer);resolve(obj)})
   })
 }
-export async function readPDF(bytes,name,r,collector,file,notify){
+export async function readPDF(bytes,name,r,collector,file,notify,textOnly=false){
   const pdf=await (pdfLib??=openLibrary())
   const workerUrl=asModule(__PDF_WORKER__)
   const worker=new Worker(workerUrl,{type:'classic'})
@@ -68,11 +83,12 @@ export async function readPDF(bytes,name,r,collector,file,notify){
       try{
         page=await doc.getPage(num)
         const {items}=await page.getTextContent()
-        const parts=pdfLines(items,where)
+        const parts=pdfLines(items,where,textOnly)
         chars+=parts.reduce((n,l)=>n+l.text.length,0)
         if(chars>LIMIT.textLength){warn(r,name,'PDF 正文超过上限，其余页面未检查。');break}
-        lines.push(...parts)
+        lines.push(...(textOnly?parts.map(b=>({...b,page:num})):parts))
         if(parts.length===0)warn(r,where,'本页无可提取文字，可能是扫描件。当前版本不做 OCR。')
+        if(textOnly)continue
         if(r.images.length>=LIMIT.images){warn(r,name,'图像数达到上限，后续页仅检查文字。');continue}
         const ops=await page.getOperatorList()
         let index=0
@@ -93,7 +109,7 @@ export async function readPDF(bytes,name,r,collector,file,notify){
       }catch(e){warn(r,where,'页面未完整解析。'+errorText(e))}
       finally{page?.cleanup()}
     }
-    warn(r,name,'已提取 '+found+' 个位图对象。PDF 矢量图、表格、遮罩和裁切版式不自动重建，建议补交原图和绘图数据。')
+    if(!textOnly)warn(r,name,'已提取 '+found+' 个位图对象。PDF 矢量图、表格、遮罩和裁切版式不自动重建，建议补交原图和绘图数据。')
     return {name,lines}
   }finally{
     await task?.destroy().catch(()=>{})

@@ -2,7 +2,7 @@ import {createElement as h,useRef,useLayoutEffect} from 'react'
 import {createPaperLens} from './app.js'
 
 export const name='paperlens-ui'
-export const inject=['slots','layout']
+export const inject=['slots','layout','connection']
 const id='paperlens'
 function PanelIcon({size=18}){
   return h('svg',{width:size,height:size,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.8,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},
@@ -16,7 +16,7 @@ export function apply(ctx){
     useLayoutEffect(()=>{
       // Preserve the review in this tab while the user visits a different
       // DSH panel. Disposing the plugin releases files and object URLs.
-      if(!app)app=createPaperLens(__paperlensLoad)
+      if(!app)app=createPaperLens(__paperlensLoad,(endpoint,payload,signal)=>ctx.connection.rpc.call('/paperlens-ref',endpoint,payload,signal))
       ref.current.replaceChildren(app.holder)
       return ()=>{app?.holder.remove()}
     },[])

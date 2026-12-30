@@ -19,7 +19,8 @@ export function header(s) {
   return `<header class="pl-top">
     <div class="pl-brand">${logo}<div><strong>论文核查助手</strong><span>v${VERSION}</span></div></div>
     <div class="pl-top-actions">
-      ${s.report||s.working?'':`<span class="pl-private">${icon('lock',14)}仅在本机分析</span>`}
+      ${s.report||s.working?'':`<span class="pl-private">${icon('lock',14)}默认本机分析</span>`}
+      ${!s.working?btn('citations','参考文献','text','outline'):''}
       ${btn('help','使用说明','info','plain')}
       ${s.report?btn('back','调整文件','back','plain')+btn('export','导出报告','download','primary'):''}
     </div>
@@ -30,7 +31,7 @@ export function landing(s){
   const files=s.files, n=files.length
   const size=files.reduce((a,b)=>a+b.file.size,0)
   return `<main class="pl-intro">
-    <div class="pl-intro-title"><div><h1>投稿前自查</h1><p>一起核对原始数据、论文图片和正文结论。</p></div>
+    <div class="pl-intro-title"><div><h1>投稿前自查</h1><p>核对原始数据、图片和图文结论。引文与原文请进入「参考文献」。</p></div>
     ${!n?'<div class="pl-demo-choices">'+btn('demo','试用演示样例','play','outline')+btn('studies','图片专项演示','figure','outline')+'</div>':''}</div>
     <div class="pl-start-grid">
       <section class="pl-card pl-files">
@@ -71,7 +72,7 @@ export function landing(s){
       </section>
     </div>
     <div class="pl-guide"><div>${icon('info',18)}<span><b>需要核对结论方向？</b> 表格可使用“图号、组别、数值”三列，图片可命名为“图1A.png”。</span></div>${btn('template','下载示例表格','download','plain compact')}</div>
-    <p class="pl-foot">本工具仅核查所选材料，不检索互联网或期刊数据库。结果供作者逐项复核。</p>
+    <p class="pl-foot">本页仅核查所选材料。参考文献模块的联网服务需单独确认。结果供作者逐项复核。</p>
   </main>`
 }
 
